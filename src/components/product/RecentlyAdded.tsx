@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
 import ProductSmListMain from "@/components/product-main/ProductSmListMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 interface PostType {
@@ -15,6 +15,7 @@ interface PostType {
 }
 
 function RecentlyAdded() {
+    const Product = useProducts();
 
     // product content
 

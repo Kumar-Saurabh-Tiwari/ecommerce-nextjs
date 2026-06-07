@@ -1,7 +1,7 @@
 "use client"
 import { useState } from 'react';
 import WeeklyBestSellingTwoMain from "@/components/product-main/WeeklyBestSellingTwoMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 
@@ -19,8 +19,7 @@ interface PostType {
 
 
 function WeeklyBestSellingTwo() {
-
-
+    const Product = useProducts();
 
     // modal
     type ModalType = 'one' | 'two' | 'three' | null;

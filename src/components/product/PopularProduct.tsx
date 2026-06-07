@@ -1,7 +1,7 @@
 'use client'; // optional, for client-side code
 import React, { useEffect, useState } from 'react';
 import PopularProductMain from "@/components/product-main/PopularProductMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 interface PostType {
@@ -19,6 +19,7 @@ interface PostType {
 
 
 const MyComponent: React.FC = () => {
+  const Product = useProducts();
   // number count up and down
   useEffect(() => {
     const handleQuantityClick = (e: Event) => {

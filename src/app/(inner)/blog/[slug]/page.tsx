@@ -2,12 +2,13 @@
 import HeaderOne from "@/components/header/HeaderOne";
 import ShortService from "@/components/service/ShortService";
 import FooterOne from "@/components/footer/FooterOne";
-import Posts from "@/data/Posts.json";
+import { usePosts } from '@/context/DataContext';
 import { useParams } from 'next/navigation';
 
 export default function Home() {
 
 
+  const Posts = usePosts();
   const { slug } = useParams(); // Get the slug from URL parameters
   const blogPost = Posts.find(post => post.slug === slug);
 

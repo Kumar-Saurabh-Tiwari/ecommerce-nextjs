@@ -3,7 +3,7 @@ import HeaderOne from "@/components/header/HeaderOne";
 import { useState } from 'react';
 import ShopMain from "./ShopMain";
 import ShopMainList from "./ShopMainList";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 import FooterOne from "@/components/footer/FooterOne";
@@ -21,6 +21,7 @@ interface PostType {
 }
 
 export default function Home() {
+  const Product = useProducts();
 
   // product content
   const selectedPosts = Product.slice(1, 16);

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import BlogTwoMain from './BlogTwoMain';
-import Posts from '@/data/Posts.json';
+import { usePosts } from '@/context/DataContext';
 
 interface PostType {
     category?: string;
@@ -15,7 +15,7 @@ interface PostType {
 
 
 const MyComponent = () => {
-
+  const Posts = usePosts();
   const selectedPosts = Posts.slice(11, 14);
 
 

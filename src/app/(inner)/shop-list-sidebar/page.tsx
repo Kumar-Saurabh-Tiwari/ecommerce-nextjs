@@ -3,7 +3,7 @@ import HeaderOne from "@/components/header/HeaderOne";
 import { useState, Suspense } from 'react';
 import ShopMain from "./ShopMain";
 import ShopMainList from "./ShopMainList";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 import FooterOne from "@/components/footer/FooterOne";
 import { useSearchParams } from 'next/navigation';
 import Link from "next/link";
@@ -20,6 +20,7 @@ interface PostType {
 
 // Create a separate component for the content that uses useSearchParams
 function ShopContent() {
+  const Product = useProducts();
   const [activeTab, setActiveTab] = useState<string>('tab2');
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search')?.toLowerCase() || '';

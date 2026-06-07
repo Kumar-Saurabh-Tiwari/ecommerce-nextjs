@@ -5,7 +5,7 @@ import HeaderOne from "@/components/header/HeaderOne";
 import ShortService from "@/components/service/ShortService";
 import RelatedProduct from "@/components/product/RelatedProduct";
 import FooterOne from "@/components/footer/FooterOne";
-import Product from "@/data/Product.json";
+import { useProducts } from '@/context/DataContext';
 import { useParams } from 'next/navigation';
 
 import { useCart } from "@/components/header/CartContext";
@@ -13,6 +13,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const CompareElements: React.FC = () => {
+  const Product = useProducts();
   const { slug } = useParams(); // Get the slug from URL parameters
   const blogPost = Product.find(post => post.slug === slug);
 

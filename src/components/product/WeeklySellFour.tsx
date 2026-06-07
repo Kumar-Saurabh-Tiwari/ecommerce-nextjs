@@ -2,7 +2,7 @@
 import React from 'react';
 import { useState } from 'react';
 import WeeklySellThreeMain from "@/components/product-main/WeeklySellThreeMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 interface PostType {
     category?: string;
     slug: string;
@@ -16,7 +16,7 @@ interface PostType {
 
 
 const WeeklySellFour: React.FC = () => {
-
+    const Product = useProducts();
     const [activeTab, setActiveTab] = useState<string>('tab1');
     type ModalType = 'one' | 'two' | 'three' | null;
     const [activeModal, setActiveModal] = useState<ModalType>(null);

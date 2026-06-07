@@ -2,8 +2,12 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { createProduct } from '@/lib/api';
+import { useRefreshData } from '@/context/DataContext';
+import { toast } from 'react-toastify';
 
 const AddProductPage = () => {
+  const refreshData = useRefreshData();
   const [formData, setFormData] = useState({
     productName: '',
     regularPrice: '',
@@ -55,13 +59,19 @@ const AddProductPage = () => {
       formPayload.append('image', formData.image);
     }
 
-    // 🛠️ Replace with actual API endpoint
-    // await fetch('/api/upload', {
-    //   method: 'POST',
-    //   body: formPayload,
-    // });
+    const result = await createProduct({
+      title: formData.productName,
+      price: formData.salePrice || formData.regularPrice,
+      category: formData.category,
+      descripTion: formData.description,
+    });
 
-    console.log('Form data submitted:', Object.fromEntries(formPayload.entries()));
+    if (result) {
+      await refreshData();
+      toast.success('Product created successfully!');
+    } else {
+      toast.error('Failed to create product. Showing local data only.');
+    }
   };
 
   const handleCancel = () => {

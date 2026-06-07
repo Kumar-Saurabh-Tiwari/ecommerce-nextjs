@@ -17,6 +17,7 @@ interface CartContextProps {
   addToWishlist: (item: CartItem) => void;
   removeFromCart: (id: number) => void;
   updateItemQuantity: (id: number, quantity: number) => void;
+  clearCart: () => void;
   isCartLoaded: boolean;
 }
 
@@ -99,6 +100,10 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     );
   };
 
+  const clearCart = () => {
+    setCartItems((prev) => prev.filter((item) => !item.active));
+  };
+
   return (
     <CartContext.Provider
       value={{
@@ -107,6 +112,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
         addToWishlist,
         removeFromCart,
         updateItemQuantity,
+        clearCart,
         isCartLoaded,
       }}
     >

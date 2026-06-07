@@ -1,7 +1,7 @@
 "use client"
 import { useState } from 'react';
 import WeeklyBestSellingMain from "@/components/product-main/WeeklyBestSellingMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 interface PostType {
@@ -16,7 +16,7 @@ interface PostType {
 }
 
 const WeeklyBestSelling: React.FC = () => {
-
+    const Product = useProducts();
     const [activeTab, setActiveTab] = useState<string>('tab1');
 
 

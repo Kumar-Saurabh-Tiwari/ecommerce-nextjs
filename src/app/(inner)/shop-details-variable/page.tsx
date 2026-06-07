@@ -4,7 +4,6 @@ import HeaderOne from "@/components/header/HeaderOne";
 import ShortService from "@/components/service/ShortService";
 import RelatedProduct from "@/components/product/RelatedProduct";
 import FooterOne from "@/components/footer/FooterOne";
-import Product from "@/data/Product.json";
 import { useParams } from 'next/navigation';
 import Form from 'react-bootstrap/Form';
 import Link from 'next/link';

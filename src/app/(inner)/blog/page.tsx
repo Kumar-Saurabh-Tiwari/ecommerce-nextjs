@@ -5,7 +5,7 @@ import HeaderOne from '@/components/header/HeaderOne';
 import ShortService from '@/components/service/ShortService';
 import FooterOne from '@/components/footer/FooterOne';
 import BlogGridMain from './BlogGridMain';
-import Posts from '@/data/Posts.json';
+import { usePosts } from '@/context/DataContext';
 import Link from 'next/link';
 
 interface PostType {
@@ -18,6 +18,7 @@ interface PostType {
 }
 
 export default function BlogGridPage() {
+    const Posts = usePosts();
     const [currentPage, setCurrentPage] = useState(1);
     const postsPerPage = 8;
 

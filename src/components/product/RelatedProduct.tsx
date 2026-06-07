@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import WeeklyBestSellingMain from "@/components/product-main/WeeklyBestSellingMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 interface PostType {
@@ -17,7 +17,7 @@ interface PostType {
 }
 
 function FeatureProduct() {
-
+    const Product = useProducts();
 
     // number count up and down
     useEffect(() => {

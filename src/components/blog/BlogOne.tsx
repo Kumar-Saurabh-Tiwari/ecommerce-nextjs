@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import BlogOneMain from './BlogOneMain';
-import Posts from '@/data/Posts.json';
+import { usePosts } from '@/context/DataContext';
 
 interface PostType {
     category?: string;
@@ -13,6 +13,7 @@ interface PostType {
 }
 
 function BlogOne() {
+    const Posts = usePosts();
     // Slice posts 11 to 15 (index 10 to 14)
     const selectedPosts = Posts.slice(11, 15);
 

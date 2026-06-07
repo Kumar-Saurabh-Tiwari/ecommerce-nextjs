@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
 import DealOfDayMain from "@/components/product-main/DealOfDayMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 
 
 interface PostType {
@@ -16,7 +16,7 @@ interface PostType {
 
 
 function FeaturesGrid() {
-
+    const Product = useProducts();
 
     // product content
     const selectedPosts = Product.slice(1, 11);

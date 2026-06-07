@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect } from 'react';
 import DiscountProductMain from "@/components/product-main/DiscountProductMain";
-import Product from '@/data/Product.json';
+import { useProducts } from '@/context/DataContext';
 interface PostType {
     category?: string;
     slug: string;
@@ -13,7 +13,7 @@ interface PostType {
 }
 
 function DiscountProduct() {
-
+    const Product = useProducts();
 
     // product content
     const selectedPosts = Product.slice(1, 11);
